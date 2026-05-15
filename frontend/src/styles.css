@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-void-900 text-white font-sans;
+    background-color: #07070f;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0c0c1a; }
+  ::-webkit-scrollbar-thumb { background: #1e1e38; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+
+  ::selection { background: rgba(139,92,246,0.4); color: #fff; }
+}
+
+@layer components {
+  .input-retro {
+    @apply w-full bg-void-800 border border-white/[0.07] rounded-xl px-4 py-3
+           text-white placeholder-void-500 font-mono text-sm
+           focus:outline-none focus:border-neon-cyan/50 focus:shadow-input-focus
+           transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply w-full py-3 px-6 rounded-xl font-sans font-semibold text-sm tracking-widest uppercase
+           text-white bg-gradient-btn
+           hover:brightness-110 hover:shadow-neon-cyan
+           active:scale-[0.98]
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply py-2 px-4 rounded-lg text-sm font-medium text-void-500 hover:text-white
+           hover:bg-white/[0.05] transition-all duration-150 cursor-pointer;
+  }
+
+  .card-retro {
+    @apply bg-gradient-card border border-white/[0.07] rounded-2xl
+           shadow-card hover:shadow-card-hover hover:border-white/[0.12]
+           transition-all duration-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium;
+  }
+
+  .tag-pending    { @apply badge bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/20; }
+  .tag-progress   { @apply badge bg-neon-cyan/10   text-neon-cyan   border border-neon-cyan/20; }
+  .tag-completed  { @apply badge bg-neon-green/10  text-neon-green  border border-neon-green/20; }
+  .tag-low        { @apply badge bg-neon-green/10  text-neon-green  border border-neon-green/20; }
+  .tag-medium     { @apply badge bg-neon-yellow/10 text-neon-yellow border border-neon-yellow/20; }
+  .tag-high       { @apply badge bg-neon-red/10    text-neon-red    border border-neon-red/20; }
+
+  .retro-label {
+    @apply block text-[10px] font-mono font-medium text-void-500 uppercase tracking-widest mb-1.5;
+  }
+
+  .tab-active {
+    @apply bg-gradient-btn text-white shadow-neon-cyan;
+  }
+
+  .tab-inactive {
+    @apply text-void-500 hover:text-white hover:bg-white/[0.05];
+  }
+}
+
+/* Scanline overlay */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Neon text glow */
+.text-glow-cyan   { text-shadow: 0 0 20px rgba(0,217,255,0.6); }
+.text-glow-purple { text-shadow: 0 0 20px rgba(139,92,246,0.6); }
+
+/* Priority left border */
+.priority-low    { border-left: 3px solid #00ff9f; }
+.priority-medium { border-left: 3px solid #ffd32a; }
+.priority-high   { border-left: 3px solid #ff4757; }
